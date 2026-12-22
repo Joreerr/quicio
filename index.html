@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080b11">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="QUICIO">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+  <meta name="description" content="QUICIO — tu espacio personal para objetivos, hábitos y progreso">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>QUICIO — Espacio personal</title>
+</head>
+<body>
+  <header class="topbar">
+    <div><p class="eyebrow">TU ESPACIO PERSONAL</p><h1>QUICIO</h1></div>
+    <div class="date" id="todayLabel"></div>
+  </header>
+  <main>
+    <section class="view active" id="homeView">
+      <div class="welcome"><div><p class="eyebrow">TU ESPACIO PERSONAL</p><h2>Construye tu progreso.</h2><p class="muted home-quote">No tienes que ser grande para empezar pero tienes que empezar para ser grande</p></div><div class="mark">Q</div></div>
+      <div class="stats-grid">
+        <article class="panel stat"><span class="muted">Ahorro registrado</span><strong id="homeBalance">0,00 €</strong><small>Saldo calculado</small></article>
+        <article class="panel stat"><span class="muted">Tareas pendientes</span><strong id="homeTasks">0</strong><small>En esta semana</small></article>
+        <article class="panel stat"><span class="muted">Días de deporte</span><strong id="homeSport">0/5</strong><small>Objetivo semanal</small></article>
+        <article class="panel stat"><span class="muted">Hábitos de hoy</span><strong id="homeHabits">0/0</strong><small>Completados</small></article>
+      </div>
+      <article class="panel home-savings-panel"><div class="section-head"><div><p class="eyebrow">AHORRO</p><h3>Objetivo del mes</h3></div><span class="pill" id="homeSavingsStatus">En curso</span></div><strong class="home-savings-amount" id="homeSavingsProgressAmount">0,00 € / 200,00 €</strong><div class="progress-track"><div id="homeSavingsProgress" class="progress-fill"></div></div><p class="muted" id="homeSavingsSummary">Ahorro neto registrado este mes.</p></article>
+      <article class="panel"><div class="section-head"><div><p class="eyebrow">ENFOQUE</p><h3>Tu semana</h3></div><span class="pill" id="weekLabel"></span></div><div class="progress-track"><div id="weekProgress" class="progress-fill"></div></div><p class="muted" id="weekSummary">Empieza añadiendo tus objetivos.</p><div id="homePendingTasks" class="home-pending-tasks"></div></article>
+    </section>
+
+    <section class="view" id="sportView">
+      <div class="page-heading"><p class="eyebrow">DISCIPLINA</p><h2>Deporte</h2><p class="muted">Registra tus sesiones de la semana.</p></div>
+      <article class="panel"><div class="section-head"><h3>Objetivo semanal</h3><label class="inline-field"><input id="sportGoal" type="number" min="1" max="7" value="5"> días</label></div><div class="progress-track"><div id="sportProgress" class="progress-fill"></div></div><p class="muted" id="sportCount">0 de 5 días completados</p><div class="day-grid" id="sportDays"></div></article>
+      <article class="panel"><div class="section-head"><h3>Semanas anteriores</h3><span class="pill">Cerradas</span></div><p class="muted">El resultado queda guardado al terminar cada semana.</p><div id="sportHistory" class="sport-history"></div></article>
+    </section>
+
+    <section class="view" id="financeView">
+      <div class="page-heading"><p class="eyebrow">CONTROL FINANCIERO</p><h2>Finanzas</h2><p class="muted">Registra manualmente aportaciones y retiradas.</p></div>
+      <article class="panel balance-panel"><span class="muted">Saldo registrado</span><strong id="financeBalance">0,00 €</strong><div class="finance-mini"><span>Entradas <b id="financeIn">0,00 €</b></span><span>Salidas <b id="financeOut">0,00 €</b></span></div></article>
+      <article class="panel savings-goal-panel"><label for="monthlySavingsGoal">Objetivo de ahorro mensual (€)</label><input id="monthlySavingsGoal" type="number" min="1" max="1000000" step="0.01" value="200"><small>Este objetivo se aplica de forma independiente al objetivo semanal.</small></article>
+      <article class="panel"><h3>Nuevo movimiento</h3><form id="movementForm" class="form-grid"><label>Tipo<select id="movementType"><option value="in">Aportación</option><option value="out">Retirada</option></select></label><label>Importe (€)<input id="movementAmount" type="number" min="0.01" step="0.01" placeholder="50,00" required></label><label>Fecha<input id="movementDate" type="date" required></label><label>Concepto<input id="movementNote" maxlength="60" placeholder="Ahorro semanal"></label><button class="primary" type="submit">Añadir movimiento</button></form></article>
+      <article class="panel"><div class="section-head"><h3>Movimientos</h3><span class="muted" id="movementCount">0 registros</span></div><div id="movementList" class="list-empty">Todavía no hay movimientos.</div></article>
+    </section>
+
+    <section class="view" id="studyView">
+      <div class="page-heading"><p class="eyebrow">APRENDIZAJE</p><h2>Estudios</h2><p class="muted">Organiza las tareas de tu semana.</p></div>
+      <article class="panel"><h3>Añadir tarea</h3><form id="taskForm" class="form-grid"><label class="full">Tarea<input id="taskTitle" maxlength="100" placeholder="Ej. Terminar práctica de programación" required></label><label>Fecha límite<input id="taskDue" type="date"></label><button class="primary" type="submit">Añadir tarea</button></form></article>
+      <article class="panel"><div class="section-head"><h3>Esta semana</h3><span class="pill" id="taskCount">0 tareas</span></div><div id="taskList" class="list-empty">No tienes tareas todavía.</div></article>
+    </section>
+
+    <section class="view" id="habitsView">
+      <div class="page-heading"><p class="eyebrow">CONSTANCIA</p><h2>Hábitos</h2><p class="muted">Define pequeñas acciones que quieras repetir.</p></div>
+      <article class="panel"><h3>Nuevo hábito</h3><form id="habitForm" class="form-grid"><label class="full">Nombre<input id="habitTitle" maxlength="60" placeholder="Ej. Leer 20 minutos" required></label><button class="primary" type="submit">Crear hábito</button></form></article>
+      <article class="panel"><div class="section-head"><h3>Hoy</h3><span class="pill" id="habitCount">0 hábitos</span></div><div id="habitList" class="list-empty">Añade tu primer hábito.</div></article>
+    </section>
+
+    <section class="view" id="settingsView">
+      <div class="page-heading"><p class="eyebrow">CONTROL Y PRIVACIDAD</p><h2>Configuración</h2><p class="muted">Gestiona y protege una copia de tus datos.</p></div>
+      <article class="panel"><h3>Copia de seguridad</h3><p class="muted">Exporta un archivo JSON para guardarlo en Archivos o iCloud Drive. Importarlo sustituirá los datos actuales.</p><div class="button-row"><button class="primary" id="exportBtn">Exportar copia</button><label class="secondary file-button">Importar copia<input id="importFile" type="file" accept="application/json,.json" hidden></label></div></article>
+      <article class="panel"><h3>Privacidad</h3><ul class="privacy-list"><li>Los datos se guardan en el almacenamiento local del navegador.</li><li>El alojamiento web recibe solicitudes para servir los archivos de la app, no tus movimientos o tareas.</li><li>Si borras los datos del sitio o pierdes el dispositivo, puedes perder la información si no tienes una copia.</li></ul></article>
+      <p class="footnote">QUICIO · V1</p>
+    </section>
+  </main>
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <button class="nav-item selected" data-view="home" aria-label="Inicio"><span>⌂</span><small>Inicio</small></button>
+    <button class="nav-item" data-view="sport" aria-label="Deporte"><span>◈</span><small>Deporte</small></button>
+    <button class="nav-item" data-view="finance" aria-label="Finanzas"><span>€</span><small>Finanzas</small></button>
+    <button class="nav-item" data-view="study" aria-label="Estudios"><span>▤</span><small>Estudios</small></button>
+    <button class="nav-item" data-view="habits" aria-label="Hábitos"><span>✓</span><small>Hábitos</small></button>
+    <button class="nav-item" data-view="settings" aria-label="Ajustes"><span>⚙</span><small>Ajustes</small></button>
+  </nav>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
