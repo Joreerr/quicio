@@ -147,25 +147,35 @@ input:focus,select:focus{outline-color:#a9bbf3;border-color:#a9bbf3}
 .home-pending-empty{border-top:1px solid #252e3d;margin:9px 0 0;padding-top:12px;color:var(--muted);font:11px Arial,sans-serif}
 
 
-/* QUICIO — ajuste móvil del formulario de finanzas */
-@media (max-width: 520px) {
-  #movementForm {
-    grid-template-columns: minmax(0, 1fr);
+/* QUICIO — formulario de finanzas adaptable a pantallas móviles */
+@media screen and (max-width: 760px) {
+  #movementForm.form-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
     gap: 14px;
-  }
-
-  #movementForm > label,
-  #movementForm > button {
-    min-width: 0;
     width: 100%;
-    box-sizing: border-box;
   }
 
-  #movementForm input,
-  #movementForm select {
+  #movementForm.form-grid > label,
+  #movementForm.form-grid > button {
+    display: grid;
     width: 100%;
     min-width: 0;
     max-width: 100%;
     box-sizing: border-box;
+  }
+
+  #movementForm.form-grid input,
+  #movementForm.form-grid select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  #movementForm.form-grid > button {
+    display: block;
   }
 }
