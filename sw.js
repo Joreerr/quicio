@@ -1,4 +1,4 @@
-const CACHE_NAME = 'quicio-pwa-v10';
+const CACHE_NAME = 'quicio-pwa-v11';
 const APP_SHELL = [
   './',
   './index.html',
