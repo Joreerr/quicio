@@ -179,3 +179,21 @@ input:focus,select:focus{outline-color:#a9bbf3;border-color:#a9bbf3}
     display: block;
   }
 }
+
+/* QUICIO v1.4 — experiencia móvil tipo app */
+html{width:100%;max-width:100%;overflow-x:clip;overscroll-behavior-x:none;-webkit-text-size-adjust:100%}
+body{width:100%;max-width:100%;min-width:0;overflow-x:clip;overscroll-behavior-x:none;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+*,*::before,*::after{box-sizing:border-box}
+img,svg,video,canvas{max-width:100%}
+main,.view,.panel,.topbar{min-width:0;max-width:100%}
+input,select,textarea,button{font-size:16px;max-width:100%;touch-action:manipulation}
+input,select,textarea{scroll-margin-top:24px;scroll-margin-bottom:120px}
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:1000;padding-bottom:env(safe-area-inset-bottom)}
+@media(max-width:760px){
+.bottom-nav{min-height:calc(64px + env(safe-area-inset-bottom))}
+.nav-item{min-width:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.panel,.page-heading,.welcome{overflow-wrap:anywhere}
+.form-grid{grid-template-columns:minmax(0,1fr);min-width:0}
+.form-grid>label,.form-grid>button,.form-grid input,.form-grid select,.form-grid textarea{min-width:0;max-width:100%;width:100%}
+}
+:focus-visible{outline-offset:3px}
