@@ -26,7 +26,7 @@
         <article class="panel stat"><span class="muted">Ahorro registrado</span><strong id="homeBalance">0,00 €</strong><small>Saldo calculado</small></article>
         <article class="panel stat"><span class="muted">Tareas pendientes</span><strong id="homeTasks">0</strong><small>En esta semana</small></article>
         <article class="panel stat"><span class="muted">Días de deporte</span><strong id="homeSport">0/5</strong><small>Objetivo semanal</small></article>
-        <article class="panel stat"><span class="muted">Hábitos de hoy</span><strong id="homeHabits">0/0</strong><small>Completados</small></article>
+        <article class="panel stat"><span class="muted">Hábitos del periodo</span><strong id="homeHabits">0/0</strong><small>Completados</small></article>
       </div>
       <article class="panel home-savings-panel"><div class="section-head"><div><p class="eyebrow">AHORRO</p><h3>Objetivo del mes</h3></div><span class="pill" id="homeSavingsStatus">En curso</span></div><strong class="home-savings-amount" id="homeSavingsProgressAmount">0,00 € / 200,00 €</strong><div class="progress-track"><div id="homeSavingsProgress" class="progress-fill"></div></div><p class="muted" id="homeSavingsSummary">Ahorro neto registrado este mes.</p></article>
       <article class="panel"><div class="section-head"><div><p class="eyebrow">ENFOQUE</p><h3>Tu semana</h3></div><span class="pill" id="weekLabel"></span></div><div class="progress-track"><div id="weekProgress" class="progress-fill"></div></div><p class="muted" id="weekSummary">Empieza añadiendo tus objetivos.</p><div id="homePendingTasks" class="home-pending-tasks"></div></article>
@@ -54,8 +54,9 @@
 
     <section class="view" id="habitsView">
       <div class="page-heading"><p class="eyebrow">CONSTANCIA</p><h2>Hábitos</h2><p class="muted">Define pequeñas acciones que quieras repetir.</p></div>
-      <article class="panel"><h3>Nuevo hábito</h3><form id="habitForm" class="form-grid"><label class="full">Nombre<input id="habitTitle" maxlength="60" placeholder="Ej. Leer 20 minutos" required></label><button class="primary" type="submit">Crear hábito</button></form></article>
-      <article class="panel"><div class="section-head"><h3>Hoy</h3><span class="pill" id="habitCount">0 hábitos</span></div><div id="habitList" class="list-empty">Añade tu primer hábito.</div></article>
+      <article class="panel"><h3>Nuevo hábito</h3><form id="habitForm" class="form-grid"><label class="full">Nombre<input id="habitTitle" maxlength="60" placeholder="Ej. Leer 20 minutos" required></label><label>Frecuencia<select id="habitFrequency"><option value="daily">Diario</option><option value="weekly">Semanal</option></select></label><button class="primary" type="submit">Crear hábito</button></form></article>
+      <article class="panel habit-section"><div class="section-head"><div><p class="eyebrow">CADA DÍA</p><h3>Hábitos diarios</h3></div><span class="pill" id="dailyHabitCount">0/0</span></div><div id="dailyHabitList" class="list-empty">Añade hábitos diarios para empezar.</div></article>
+      <article class="panel habit-section"><div class="section-head"><div><p class="eyebrow">CADA SEMANA</p><h3>Hábitos semanales</h3></div><span class="pill" id="weeklyHabitCount">0/0</span></div><div id="weeklyHabitList" class="list-empty">Añade hábitos semanales para empezar.</div></article>
     </section>
 
     <section class="view" id="settingsView">
