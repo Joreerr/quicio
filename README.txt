@@ -9,7 +9,7 @@ FUNCIONES
 - Inicio: resumen de ahorro, tareas de la semana, deporte y hábitos del periodo.
 - Deporte: registra los días de entrenamiento, define una meta semanal y consulta semanas anteriores.
 - Finanzas: anota aportaciones y retiradas, consulta el saldo y define un objetivo de ahorro mensual.
-- Estudios e Inicio: las tareas pendientes se ordenan por fecha límite, con las tareas sin fecha al final. En Estudios puedes crear tareas semanales, añadir fechas límite y marcarlas como completadas. Se conservan como máximo las 20 tareas completadas más recientes; la última aparece arriba.
+- Estudios e Inicio: las tareas pendientes se ordenan por fecha límite, con las tareas sin fecha al final. Las tareas incompletas con fecha pasada aparecen en una sección de Vencidas en Estudios, visible solo cuando hay alguna. Se conservan como máximo las 20 vencidas más recientes y las 20 tareas completadas más recientes; las tareas más nuevas aparecen primero en Completadas.
 - Hábitos: crea hábitos diarios o semanales. Las secciones están separadas y cada hábito puede marcarse de nuevo en el siguiente día o semana.
 - Configuración: exporta e importa una copia de seguridad de tus datos.
 
