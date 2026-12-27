@@ -204,4 +204,6 @@ main{width:100%;max-width:760px;margin-inline:auto;padding-inline:24px}
 .topbar{width:100%;max-width:760px;margin-inline:auto;padding-inline:24px}
 .bottom-nav{left:50%;right:auto;width:calc(100% - 48px);max-width:760px;transform:translateX(-50%)}
 }
+.task-group+.task-group{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.task-group h4{margin:0 0 2px;color:var(--text);font:500 13px Georgia,"Times New Roman",serif}
 :focus-visible{outline-offset:3px}

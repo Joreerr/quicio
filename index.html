@@ -49,7 +49,7 @@
     <section class="view" id="studyView">
       <div class="page-heading"><p class="eyebrow">APRENDIZAJE</p><h2>Estudios</h2><p class="muted">Organiza las tareas de tu semana.</p></div>
       <article class="panel"><h3>Añadir tarea</h3><form id="taskForm" class="form-grid"><label class="full">Tarea<input id="taskTitle" maxlength="100" placeholder="Ej. Terminar práctica de programación" required></label><label>Fecha límite<input id="taskDue" type="date"></label><button class="primary" type="submit">Añadir tarea</button></form></article>
-      <article class="panel"><div class="section-head"><h3>Esta semana</h3><span class="pill" id="taskCount">0 tareas</span></div><div id="taskList" class="list-empty">No tienes tareas todavía.</div></article>
+      <article class="panel"><div class="section-head"><h3>Pendientes</h3><span class="pill" id="taskCount">0 tareas</span></div><section class="task-group"><div id="pendingTaskList" class="list-empty">No tienes tareas pendientes.</div></section><section class="task-group"><h4>Completadas</h4><div id="completedTaskList" class="list-empty">Aún no hay tareas completadas.</div></section></article>
     </section>
 
     <section class="view" id="habitsView">
